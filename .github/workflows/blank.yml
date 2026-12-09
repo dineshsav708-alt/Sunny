@@ -19,14 +19,15 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK
+            - name: Setup Android SDK
         uses: android-actions/setup-android@v3
-
-      - name: Install Android 16 (API 36) Platform & Build Tools
-        run: |
-          yes | sdkmanager --licenses || true
-          sdkmanager "platforms;android-36" "build-tools;36.0.0"
-
+- name: Accept Licenses
+run: |
+mkdir -p "$ANDROID_SDK_ROOT/licenses"
+echo "8933bad16c4a68664e48d54101475e41c48b64e5" > "$ANDROID_SDK_ROOT/licenses/android-sdk-license"
+echo "d56f518747a45159d5137135ebe31e9487c65d" > "$ANDROID_SDK_ROOT/licenses/android-sdk-preview-license"
+echo "504667f4c0bf7af5944b259d55b945203b6b608d" > "$ANDROID_SDK_ROOT/licenses/intel-android-extra-license"
+yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --licenses || true
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
