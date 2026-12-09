@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bus Rush AI Master</string>
+    <string name="accessibility_service_label">Bus Rush AI Master Auto-Tap</string>
+    <string name="accessibility_service_description">Monitors active window for ad safety and dispatches taps strictly when Auto Mode is enabled.</string>
+    <string name="notif_channel_capture">Screen Capture &amp; AI Engine</string>
+    <string name="notif_channel_overlay">Floating Safety Controls</string>
+</resources>
